@@ -30,7 +30,7 @@ const SVG = 'http://www.w3.org/2000/svg';
   });
   btns.forEach(b => b.addEventListener('click', () => go(+b.dataset.to)));
   $('#scene-zoom').addEventListener('click', () => Viewer.open(x > 50 ? 'img/scene_tasty.webp' : 'img/scene_lace.webp', 'مجموعة البكيني'));
-  $('#trio-zoom').addEventListener('click', () => Viewer.open('img/trio.webp', 'تصاميم مقشر السكر الثلاثة'));
+  $('#trio-zoom').addEventListener('click', () => Viewer.open('img/scrubs.webp', 'تصاميم مقشر السكر الخمسة'));
   set(12); setTimeout(() => go(50, 1400), 500);
 })();
 
@@ -42,7 +42,7 @@ class Stage {
     el.style.setProperty('--ink', g.ink); el.style.setProperty('--bg', first.bg || g.bg);
     const tabs = g.items.length > 1 ? `<div class="tabs" role="tablist" aria-label="منتجات ${g.title}">${g.items.map((p, i) => `<button class="tab" role="tab" id="t-${p.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" aria-label="${p.ar}"><img src="img/${p.id}.webp" alt="" loading="lazy"><span>${p.name}</span></button>`).join('')}</div>` : '';
     const vars = first.variants ? `<div class="variants" role="group" aria-label="لون اللوتس على الغطاء">${first.variants.map((v, i) => `<button aria-pressed="${!i}" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>` : '';
-    el.innerHTML = `<div class="st-head"><h2>${g.title}</h2><p>${g.intro}</p>${tabs}${vars}</div>
+    el.innerHTML = `<div class="st-head"><h2>${g.title}${g.sub ? `<small dir="ltr">${g.sub}</small>` : ''}</h2><p>${g.intro}</p>${tabs}${vars}</div>
       <div class="board"><div class="fig"><div class="shade"></div></div><svg class="wires" aria-hidden="true"></svg><ul class="tags"></ul></div>
       <div class="st-foot"><p class="hint"></p><span class="meta"></span><button class="zoom">كبّر الصورة</button></div>`;
     this.board = $('.board', el); this.fig = $('.fig', el); this.wires = $('.wires', el); this.tags = $('.tags', el);
@@ -232,7 +232,7 @@ const Viewer = (() => {
 
 /* القسم الحالي في الشريط العلوي */
 (() => {
-  const map = { lace: 'lace', tasty: 'tasty', range: 'tasty', scrub: 'scrub', emerald: 'scrub', leaf: 'scrub', thai: 'scrub', type: 'type' }, nav = $('.top nav');
+  const map = { lace: 'lace', tasty: 'tasty', range: 'tasty', scrub: 'scrub', emerald: 'scrub', leaf: 'scrub', thai: 'scrub', orchid: 'scrub', chiangmai: 'scrub', type: 'type' }, nav = $('.top nav');
   const o = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; $$('a', nav).forEach(a => { const c = a.hash === '#' + map[e.target.id]; c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   }), { rootMargin: '-45% 0px -50% 0px' });

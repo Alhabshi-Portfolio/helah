@@ -52,6 +52,7 @@ a{color:inherit}
 .st-head{display:grid;grid-template-columns:auto minmax(0,50ch) 1fr;gap:12px clamp(24px,4vw,64px);align-items:end;padding:0 var(--pad)}
 .st-head h2{font-size:clamp(34px,4.6vw,64px);font-weight:600}
 .st-head p{font-size:clamp(16px,1.25vw,18px)}
+.st-head h2 small{display:block;font-size:.4em;font-weight:500;line-height:1.3;text-align:right;letter-spacing:.01em}
 .tabs{display:flex;gap:8px;justify-content:flex-end;align-items:flex-end}
 .tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px 6px;border-bottom:3px solid transparent;opacity:.72;min-width:92px;transition:opacity .2s}
 .tab img{height:62px;width:auto;object-fit:contain}
@@ -108,6 +109,9 @@ a{color:inherit}
 
 .trio figure{margin:0;position:relative}
 .trio img{width:100%}
+.trio .stack{display:none}
+.trio .wide a{top:4%;height:81.5%}
+.trio .wide a span{transform:translateY(100%);font-size:clamp(12.5px,1.3vw,19px);padding:.5em .85em}
 .trio a{position:absolute;top:8%;height:77%;display:flex;align-items:flex-end;justify-content:center;text-decoration:none}
 .trio a span{background:#fff;color:var(--black);font:600 clamp(13px,1.4vw,19px)/1.3 Plex;padding:.6em 1em;transform:translateY(62%);border-bottom:3px solid var(--red);white-space:nowrap;transition:background-color .2s,color .2s}
 .trio a:hover span,.trio a:focus-visible span{background:var(--red);color:#fff}
@@ -160,6 +164,8 @@ dialog::backdrop{background:#161012}
   .range-text{position:static}
 }
 @media (max-width:760px){
+  .trio .wide{display:none}
+  .trio .stack{display:block}
   :root{--head:60px}
   .brand img{height:46px}
   .top{gap:14px}

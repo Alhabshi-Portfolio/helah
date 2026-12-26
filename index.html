@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/logo.webp">
 <link rel="preload" href="fonts/reem-kufi-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#lace">انتقل إلى المنتجات</a>
@@ -33,7 +33,7 @@
 <section id="start" class="hero">
   <div class="intro">
     <h1>البكيني ومقشر السكر</h1>
-    <p>تصاميم عبوات هيله بيوتي: تصميمان لمجموعة البكيني وثلاثة لمقشر السكر. في الصور الفردية، انتقل بين الأوصاف وأجزاء العبوة ليظهر خط يشير إلى كل عنصر.</p>
+    <p>تصاميم عبوات هيله بيوتي: تصميمان لمجموعة البكيني وخمسة لمقشر السكر. في الصور الفردية، انتقل بين الأوصاف وأجزاء العبوة ليظهر خط يشير إلى كل عنصر.</p>
   </div>
   <div class="compare" id="compare">
     <img class="under" src="img/scene_tasty.webp" srcset="img/scene_tasty_s.webp 1200w, img/scene_tasty.webp 3000w" sizes="100vw" alt="مجموعة البكيني بتصميم Tasty: صابون وزبدة وغسول وبخاخ على رخام" width="3000" height="1686" draggable="false">
@@ -71,19 +71,36 @@
 <section id="scrub" class="trio">
   <div class="intro">
     <h2>مقشر السكر</h2>
-    <p>عبوة واحدة بثلاث شخصيات مستوحاة من تايلند، بلد الصنع. اضغط على أي عبوة لتنتقل إلى شرحها، أو <button class="zoom" id="trio-zoom">كبّر الصورة</button></p>
+    <p>عبوة واحدة بخمس شخصيات مستوحاة من تايلند، بلد الصنع. اضغط على أي عبوة لتنتقل إلى شرحها، أو <button class="zoom" id="trio-zoom">كبّر الصورة</button></p>
   </div>
-  <figure>
-    <img src="img/trio.webp" srcset="img/trio_s.webp 1200w, img/trio.webp 3200w" sizes="100vw" loading="lazy" width="3200" height="1641" alt="تصاميم مقشر السكر الثلاثة: الزمردي والنباتي والوردي">
-    <a href="#emerald" style="left:4%;width:30.5%"><span>الزمردي والذهبي</span></a>
-    <a href="#leaf" style="left:35.5%;width:29%"><span>الأخضر النباتي</span></a>
-    <a href="#thai" style="left:66%;width:30%"><span>الوردي التايلندي</span></a>
+  <figure class="wide">
+    <img src="img/scrubs.webp" srcset="img/scrubs_s.webp 2000w, img/scrubs.webp 4200w" sizes="100vw" loading="lazy" width="4200" height="1327" alt="تصاميم مقشر السكر الخمسة على رف واحد: الأوركيد والزمردي والنباتي والوردي وتراث شيانغ ماي">
+    <a href="#orchid" style="left:3%;width:18%"><span>الأوركيد التايلندي</span></a>
+    <a href="#emerald" style="left:22%;width:17.6%"><span>الزمردي والذهبي</span></a>
+    <a href="#leaf" style="left:41.2%;width:17.4%"><span>الأخضر النباتي</span></a>
+    <a href="#thai" style="left:60%;width:17.8%"><span>الوردي التايلندي</span></a>
+    <a href="#chiangmai" style="left:79.2%;width:18%"><span>التراث التايلندي</span></a>
   </figure>
+  <div class="stack">
+    <figure>
+      <img src="img/trio_s.webp" srcset="img/trio_s.webp 1200w, img/trio.webp 3200w" sizes="100vw" loading="lazy" width="3200" height="1641" alt="ثلاثة تصاميم لمقشر السكر: الزمردي والنباتي والوردي">
+      <a href="#emerald" style="left:4%;width:30.5%"><span>الزمردي والذهبي</span></a>
+      <a href="#leaf" style="left:35.5%;width:29%"><span>الأخضر النباتي</span></a>
+      <a href="#thai" style="left:66%;width:30%"><span>الوردي التايلندي</span></a>
+    </figure>
+    <figure>
+      <img src="img/duo_s.webp" srcset="img/duo_s.webp 1200w, img/duo.webp 2400w" sizes="100vw" loading="lazy" width="2400" height="1769" alt="تصميما الأوركيد التايلندي والتراث التايلندي">
+      <a href="#orchid" style="left:7%;width:42%"><span>الأوركيد التايلندي</span></a>
+      <a href="#chiangmai" style="left:51%;width:43%"><span>التراث التايلندي</span></a>
+    </figure>
+  </div>
 </section>
 
 <section id="emerald" class="stage" data-group="emerald" aria-label="مقشر السكر الزمردي"></section>
 <section id="leaf" class="stage" data-group="leaf" aria-label="مقشر السكر الأخضر"></section>
 <section id="thai" class="stage" data-group="thai" aria-label="مقشر السكر الوردي"></section>
+<section id="orchid" class="stage" data-group="orchid" aria-label="مقشر السكر، الأوركيد التايلندي"></section>
+<section id="chiangmai" class="stage" data-group="chiangmai" aria-label="مقشر السكر، التراث التايلندي"></section>
 
 <section id="type" class="type">
   <div class="intro">
@@ -118,6 +135,8 @@
       <a href="https://en.wikipedia.org/wiki/Phum_khao_bin_pattern" target="_blank" rel="noopener">نقش Phum Khao Bin</a>،
       <a href="https://www.khaosodenglish.com/life/2026/08/10/the-story-behind-thailands-mothers-day/" target="_blank" rel="noopener">الياسمين في تايلند</a>،
       <a href="https://artsandculture.google.com/story/qwWR7x0yCyapBQ" target="_blank" rel="noopener">حرفة أوراق الموز</a>،
+      <a href="https://www.artic.edu/articles/1076/an-early-collection-of-bencharong-porcelain" target="_blank" rel="noopener">خزف Benjarong</a>،
+      <a href="https://renown-travel.com/daytripschiangmai/bosanghandicrafts.html" target="_blank" rel="noopener">مظلات Bo Sang</a>،
       <a href="https://en.wikipedia.org/wiki/Thai_typography" target="_blank" rel="noopener">الخط التايلندي</a>
     </p>
   </div>
@@ -127,7 +146,7 @@
   <div class="v-stage"><img alt=""></div>
   <div class="v-bar"><button data-v="in">تكبير</button><button data-v="out">تصغير</button><button data-v="close">إغلاق</button></div>
 </dialog>
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
