@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هيله بيوتي: عبوات البكيني ومقشر السكر</title>
+<meta name="description" content="عرض تفاعلي لتصاميم عبوات مجموعة البكيني ومقشر السكر من هيله بيوتي">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="هيله بيوتي: عبوات البكيني ومقشر السكر">
+<meta property="og:description" content="عرض تفاعلي لتصاميم العبوات مع شرح كل عنصر">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alhabshi-portfolio.github.io/helah/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/reem-kufi-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#lace">انتقل إلى المنتجات</a>
+
+<header class="top">
+  <a class="brand" href="#start" aria-label="هيله بيوتي، بداية الصفحة"><img src="img/logo.webp" alt="" width="342" height="560"></a>
+  <nav aria-label="أقسام الصفحة">
+    <a href="#lace">بكيني Lace</a>
+    <a href="#tasty">بكيني Tasty</a>
+    <a href="#scrub">مقشر السكر</a>
+    <a href="#type">فكرة الخط</a>
+  </nav>
+</header>
+
+<main>
+<section id="start" class="hero">
+  <div class="intro">
+    <h1>البكيني ومقشر السكر</h1>
+    <p>تصاميم عبوات هيله بيوتي: تصميمان لمجموعة البكيني وثلاثة لمقشر السكر. في الصور الفردية يشير خط إلى كل عنصر ويشرح فكرته.</p>
+  </div>
+  <div class="compare" id="compare">
+    <img class="under" src="img/scene_tasty.webp" srcset="img/scene_tasty_s.webp 1200w, img/scene_tasty.webp 3000w" sizes="100vw" alt="مجموعة البكيني بتصميم Tasty: صابون وزبدة وغسول وبخاخ على رخام" width="3000" height="1686" draggable="false">
+    <img class="over" src="img/scene_lace.webp" srcset="img/scene_lace_s.webp 1200w, img/scene_lace.webp 3000w" sizes="100vw" alt="مجموعة البكيني بتصميم Lace: صابون وزبدة وغسول وبخاخ على رخام" width="3000" height="1686" draggable="false">
+    <div class="divider"><button class="grip" role="slider" aria-label="المقارنة بين Lace وTasty" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="compare-bar">
+    <button data-to="0">Lace</button>
+    <div><p>اسحب المقبض لتقارن التصميمين على العبوات نفسها</p><button class="zoom" id="scene-zoom">كبّر الصورة</button></div>
+    <button data-to="100">Tasty</button>
+  </div>
+</section>
+
+<section id="lace" class="stage" data-group="lace" aria-label="مجموعة البكيني، تصميم Lace"></section>
+<section id="tasty" class="stage" data-group="tasty" aria-label="مجموعة البكيني، تصميم Tasty"></section>
+
+<section id="range" class="range">
+  <div class="range-text">
+    <h2>Tasty على بقية المنتجات</h2>
+    <p>الشريط نفسه والخط نفسه على كل عبوة. اللون وحده يتغير، ويقسم المنتجات إلى ثلاث عائلات. اختر لوناً لترى منتجاته.</p>
+    <div class="fam" role="group" aria-label="عائلات الألوان">
+      <button data-fam="" aria-pressed="true"><i style="background:linear-gradient(120deg,#a4607a 33%,#e08a80 33% 66%,#e79a5c 66%)"></i><b>كل المنتجات</b></button>
+      <button data-fam="m" aria-pressed="false"><i style="background:#a4607a"></i><b>البنفسجي الوردي</b><span>الصابون وصابون البكيني</span></button>
+      <button data-fam="c" aria-pressed="false"><i style="background:#e08a80"></i><b>المرجاني</b><span>كريم الجسم واللوشن وغسول البكيني ورول العين</span></button>
+      <button data-fam="o" aria-pressed="false"><i style="background:#e79a5c"></i><b>البرتقالي</b><span>المقشر وبخاخ البكيني والرول ومنتجات الإبط</span></button>
+    </div>
+    <button class="zoom" data-zoom="img/range.webp" data-alt="مجموعة Tasty كاملة">كبّر الصورة بدقتها الكاملة</button>
+  </div>
+  <figure class="range-fig">
+    <img src="img/range_s.webp" srcset="img/range_s.webp 1080w, img/range.webp 2880w" sizes="(max-width:900px) 100vw, 46vw" loading="lazy" width="2880" height="5120" alt="مجموعة Tasty كاملة من هيله بيوتي تحت ضوء الشمس، يتقدمها كريم الجسم">
+    <svg viewBox="0 0 1449 2576" aria-hidden="true"><defs><filter id="fz" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter><mask id="fm"><rect width="1449" height="2576" fill="#fff"/><g id="fshapes" fill="#000" filter="url(#fz)"></g></mask></defs><rect class="veil" width="1449" height="2576" fill="#2a1216" mask="url(#fm)"/></svg>
+  </figure>
+</section>
+
+<section id="scrub" class="trio">
+  <div class="intro">
+    <h2>مقشر السكر</h2>
+    <p>عبوة واحدة بثلاث شخصيات مستوحاة من تايلند، بلد الصنع. اضغط على أي عبوة لتنتقل إلى شرحها، أو <button class="zoom" id="trio-zoom">كبّر الصورة</button></p>
+  </div>
+  <figure>
+    <img src="img/trio.webp" srcset="img/trio_s.webp 1200w, img/trio.webp 3200w" sizes="100vw" loading="lazy" width="3200" height="1641" alt="تصاميم مقشر السكر الثلاثة: الزمردي والنباتي والوردي">
+    <a href="#emerald" style="left:4%;width:30.5%"><span>الزمردي والذهبي</span></a>
+    <a href="#leaf" style="left:35.5%;width:29%"><span>الأخضر النباتي</span></a>
+    <a href="#thai" style="left:66%;width:30%"><span>الوردي التايلندي</span></a>
+  </figure>
+</section>
+
+<section id="emerald" class="stage" data-group="emerald" aria-label="مقشر السكر الزمردي"></section>
+<section id="leaf" class="stage" data-group="leaf" aria-label="مقشر السكر الأخضر"></section>
+<section id="thai" class="stage" data-group="thai" aria-label="مقشر السكر الوردي"></section>
+
+<section id="type" class="type">
+  <div class="intro">
+    <h2>خط إنجليزي يبدو تايلندياً</h2>
+    <p>السطران أدناه ضبابيان عمداً. خمّن أيهما الإنجليزي، ثم حرّك المؤشر حتى يتضحا.</p>
+  </div>
+  <div class="words" id="words">
+    <img class="w-en" src="img/lettering.webp" loading="lazy" alt="كلمة Sugar Scrub بخط العبوة" width="1782" height="541">
+    <img class="w-th" src="img/thai_word.webp" loading="lazy" alt="عبارة مقشر السكر باللغة التايلندية: สครับน้ำตาล" width="1275" height="377">
+    <svg aria-hidden="true"><path class="lk"/><circle class="r1" r="26"/><circle class="r2" r="26"/></svg>
+  </div>
+  <div class="clarity">
+    <label for="blur">نظرة سريعة</label>
+    <input id="blur" type="range" min="0" max="100" value="0" aria-label="درجة وضوح السطرين">
+    <label for="blur">قراءة متأنية</label>
+  </div>
+  <div class="pairs" role="group" aria-label="أوجه الشبه بين الخطين">
+    <button data-pair="0" aria-pressed="true"><b>حلقة صغيرة</b><span>في داخل حرف S دائرة مغلقة تشبه الدائرة التي تعلو الحرف في التايلندية.</span></button>
+    <button data-pair="1" aria-pressed="false"><b>طرف كاللهب</b><span>يرتفع رأس حرف S فوق السطر بطرف مدبب، كما ترتفع علامة النبرة في التايلندية.</span></button>
+    <button data-pair="2" aria-pressed="false"><b>نهاية ملتفة</b><span>يلتف ذيل حرف g إلى الداخل، كما تبدأ الحروف والعلامات التايلندية بلفّة صغيرة.</span></button>
+  </div>
+  <p class="note">السطر الأول هو خط العبوة. السطر الثاني عبارة «مقشر السكر» بالتايلندية، مكتوبة بخط مزخرف. القارئ يفهم الاسم الإنجليزي فوراً، والعين تلتقط الطابع التايلندي قبل القراءة.</p>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="هيله بيوتي" width="342" height="560" loading="lazy">
+  <div>
+    <p>الصور تصاميم أولية للعرض الداخلي.</p>
+    <p>للاستزادة عن النقوش والرموز:
+      <a href="https://en.wikipedia.org/wiki/Kranok_pattern" target="_blank" rel="noopener">نقش Kanok</a>،
+      <a href="https://en.wikipedia.org/wiki/Phum_khao_bin_pattern" target="_blank" rel="noopener">نقش Phum Khao Bin</a>،
+      <a href="https://www.khaosodenglish.com/life/2026/08/10/the-story-behind-thailands-mothers-day/" target="_blank" rel="noopener">الياسمين في تايلند</a>،
+      <a href="https://artsandculture.google.com/story/qwWR7x0yCyapBQ" target="_blank" rel="noopener">حرفة أوراق الموز</a>،
+      <a href="https://en.wikipedia.org/wiki/Thai_typography" target="_blank" rel="noopener">الخط التايلندي</a>
+    </p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="عارض الصورة">
+  <div class="v-stage"><img alt=""></div>
+  <div class="v-bar"><button data-v="in">تكبير</button><button data-v="out">تصغير</button><button data-v="close">إغلاق</button></div>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
