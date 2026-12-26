@@ -37,15 +37,15 @@ const SVG = 'http://www.w3.org/2000/svg';
 /* لوحات الشرح */
 class Stage {
   constructor(el) {
-    this.el = el; this.g = GROUPS[el.dataset.group]; this.i = 0; this.on = -1; this.seen = false;
+    this.el = el; this.g = GROUPS[el.dataset.group]; this.i = 0; this.on = -1;
     const g = this.g, first = g.items[0];
     el.style.setProperty('--ink', g.ink); el.style.setProperty('--bg', first.bg || g.bg);
     const tabs = g.items.length > 1 ? `<div class="tabs" role="tablist" aria-label="منتجات ${g.title}">${g.items.map((p, i) => `<button class="tab" role="tab" id="t-${p.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" aria-label="${p.ar}"><img src="img/${p.id}.webp" alt="" loading="lazy"><span>${p.name}</span></button>`).join('')}</div>` : '';
     const vars = first.variants ? `<div class="variants" role="group" aria-label="لون اللوتس على الغطاء">${first.variants.map((v, i) => `<button aria-pressed="${!i}" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>` : '';
     el.innerHTML = `<div class="st-head"><h2>${g.title}</h2><p>${g.intro}</p>${tabs}${vars}</div>
-      <div class="board"><div class="fig"><div class="shade"></div></div><svg class="wires" aria-hidden="true"></svg><div class="dots"></div><ul class="tags"></ul><div class="loupe"></div></div>
-      <div class="st-foot"><span class="meta"></span><button class="zoom">كبّر الصورة</button></div>`;
-    this.board = $('.board', el); this.fig = $('.fig', el); this.wires = $('.wires', el); this.dots = $('.dots', el); this.tags = $('.tags', el); this.loupe = $('.loupe', el);
+      <div class="board"><div class="fig"><div class="shade"></div></div><svg class="wires" aria-hidden="true"></svg><ul class="tags"></ul></div>
+      <div class="st-foot"><p class="hint"></p><span class="meta"></span><button class="zoom">كبّر الصورة</button></div>`;
+    this.board = $('.board', el); this.fig = $('.fig', el); this.wires = $('.wires', el); this.tags = $('.tags', el);
     this.src = first.id;
     this.tabs = $$('.tab', el);
     this.tabs.forEach((t, i) => {
@@ -60,8 +60,19 @@ class Stage {
       this.swap(b.dataset.v); this.crops();
     }));
     $('.st-foot .zoom', el).addEventListener('click', () => Viewer.open(`img/${this.src}.webp`, this.item.name));
-    let tick; this.tags.addEventListener('scroll', () => { if (!narrow.matches) return; cancelAnimationFrame(tick); tick = requestAnimationFrame(() => this.follow()); }, { passive: true });
-    this.board.addEventListener('pointerleave', () => { if (!narrow.matches) this.focus(-1); });
+    /* الخط مخفي دائماً، ولا يظهر إلا عند المرور على وصف أو على جزء من العبوة */
+    this.board.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !narrow.matches) this.focus(this.at(e)); });
+    this.board.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !narrow.matches) this.focus(-1); });
+    this.board.addEventListener('pointerdown', e => { this.touch = e.pointerType !== 'mouse'; });
+    this.board.addEventListener('click', e => {
+      if (e.target.closest('a') || !(this.touch || narrow.matches)) return;
+      const k = this.at(e), n = k === this.on ? -1 : k; this.focus(n);
+      if (n >= 0 && narrow.matches) this.center(n);
+    });
+    let tick; this.tags.addEventListener('scroll', () => {
+      if (!narrow.matches || performance.now() < this.hold) return;
+      cancelAnimationFrame(tick); tick = requestAnimationFrame(() => this.follow());
+    }, { passive: true });
     this.show(0);
   }
   get item() { return this.g.items[this.i]; }
@@ -70,29 +81,23 @@ class Stage {
     this.tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
     this.el.style.setProperty('--bg', p.bg || this.g.bg);
     $('.meta', this.el).textContent = `${p.name} ${p.size}`;
-    this.on = -1; this.board.classList.remove('focus');
-    this.tags.innerHTML = p.pts.map((q, k) => `<li class="tag" data-k="${k}"><div class="crop"></div><h3>${q[3]}</h3><p>${q[4]}</p></li>`).join('');
-    this.dots.innerHTML = p.pts.map((q, k) => `<button class="dot" data-k="${k}" aria-label="${q[3]}"></button>`).join('');
+    this.on = -1; this.hold = performance.now() + 400; this.board.classList.remove('focus');
+    this.tags.innerHTML = p.pts.map((q, k) => `<li class="tag" data-k="${k}" tabindex="0"><div class="crop"></div><h3>${q[3]}</h3><p>${q[4]}</p></li>`).join('');
     this.swap(p.variants ? this.src : p.id);
-    $$('.tag,.dot', this.board).forEach(n => {
-      const k = +n.dataset.k;
-      n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !narrow.matches) this.focus(k); });
-      n.addEventListener('focusin', () => { if (!narrow.matches) this.focus(k); });
-      n.addEventListener('click', e => { if (e.target.closest('a')) return; narrow.matches ? this.center(k) : this.focus(k); });
-    });
+    $$('.tag', this.tags).forEach((t, k) => { t.addEventListener('focus', () => { if (t.matches(':focus-visible')) this.focus(k); }); t.addEventListener('blur', () => this.focus(-1)); });
     this.tags.scrollLeft = 0;
-    this.layout(true); this.crops();
+    this.layout(); this.crops();
   }
   swap(id) {
     const old = $$('img', this.fig), im = new Image();
     im.alt = `${this.g.title}، ${this.item.ar || this.item.name}`; im.style.opacity = 0; im.src = `img/${id}.webp`; im.decoding = 'async';
-    im.addEventListener('click', () => Viewer.open(im.src, im.alt));
+    im.addEventListener('click', () => { if (!this.touch && !narrow.matches) Viewer.open(im.src, im.alt); });
     this.fig.append(im); this.src = id; this.place(im);
     const ready = () => { requestAnimationFrame(() => { im.style.opacity = 1; old.forEach(o => { o.style.opacity = 0; setTimeout(() => o.remove(), 460); }); }); };
     im.decode ? im.decode().then(ready, ready) : im.onload = ready;
   }
   place(im) { const b = this.box; if (b && im) Object.assign(im.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }); }
-  layout(draw) {
+  layout() {
     const p = this.item, W = this.board.clientWidth, small = narrow.matches;
     this.fig.style.height = small ? Math.min(innerHeight * .54, 470, W * .88 / p.r + 40) + 'px' : '';
     const H = small ? this.fig.clientHeight : this.board.clientHeight;
@@ -105,11 +110,17 @@ class Stage {
     const s = $('.shade', this.fig), flat = /soap/.test(p.id);
     Object.assign(s.style, { left: this.box.x - w * .04 + 'px', width: w * 1.08 + 'px', top: this.box.y + h - (flat ? h * .02 : Math.max(12, w * .055)) + 'px', height: Math.max(22, w * (flat ? .06 : .11)) + 'px' });
     const A = p.pts.map(q => ({ x: this.box.x + q[1] * w, y: this.box.y + q[2] * h, side: q[0] })); this.A = A;
-    $$('.dot', this.dots).forEach((d, k) => { d.style.left = A[k].x + 'px'; d.style.top = A[k].y + 'px'; });
     this.wires.innerHTML = '';
     const tags = $$('.tag', this.tags);
-    this.lines = A.map(() => { const g = document.createElementNS(SVG, 'g'), a = document.createElementNS(SVG, 'path'), b = document.createElementNS(SVG, 'path'); a.setAttribute('class', 'halo'); g.append(a, b); this.wires.append(g); return g; });
-    if (small) { tags.forEach(t => t.removeAttribute('style')); this.follow(); return; }
+    this.lines = A.map(() => { const g = document.createElementNS(SVG, 'g'), a = document.createElementNS(SVG, 'path'), b = document.createElementNS(SVG, 'path'); const c = document.createElementNS(SVG, 'circle'); a.setAttribute('class', 'halo'); c.setAttribute('r', 3); g.append(a, b, c); this.wires.append(g); return g; });
+    const wire = (k, d) => { $$('path', this.lines[k]).forEach(q => q.setAttribute('d', d)); const c = $('circle', this.lines[k]); c.setAttribute('cx', A[k].x); c.setAttribute('cy', A[k].y); };
+    if (small) {
+      /* على الجوال يصعد الخط بجانب العبوة لا فوقها */
+      tags.forEach(t => t.removeAttribute('style'));
+      const br = this.board.getBoundingClientRect(), y0 = tags[0].getBoundingClientRect().top - br.top, m = (W - tags[0].offsetWidth) / 2;
+      A.forEach((q, k) => { const l = q.side === 'l', gx = l ? Math.max(7, this.box.x - 12) : Math.min(W - 7, this.box.x + w + 12); wire(k, `M${l ? m : W - m} ${y0}L${gx} ${y0 - 20}V${q.y}H${q.x}`); });
+      return;
+    }
     const col = (W - w) / 2 - edge, tw = clamp(col - 54, 190, 316); this.board.style.setProperty('--tw', tw + 'px');
     ['r', 'l'].forEach(side => {
       const L = tags.map((t, k) => ({ t, k, a: A[k], h: 0 })).filter(o => o.a.side === side).sort((m, n) => m.a.y - n.a.y);
@@ -121,49 +132,51 @@ class Stage {
       L.forEach(o => {
         o.t.style.top = o.y + 'px';
         const ry = o.y + o.rule - .8, ix = side === 'l' ? edge + tw : W - edge - tw, k = side === 'l' ? 1 : -1;
-        const d = `M${ix} ${ry}h${k * 22}L${o.a.x} ${o.a.y}`;
-        $$('path', this.lines[o.k]).forEach(q => q.setAttribute('d', d));
+        const gx = side === 'l' ? this.box.x - 16 : this.box.x + w + 16;
+        wire(o.k, `M${ix} ${ry}h${k * 10}L${gx} ${o.a.y}H${o.a.x}`);
       });
     });
-    if (draw && this.seen) this.draw();
   }
-  draw() {
-    if (calm) return;
-    $$('path', this.wires).forEach((q, n) => { const l = q.getTotalLength(); q.animate([{ strokeDasharray: l, strokeDashoffset: l }, { strokeDasharray: l, strokeDashoffset: 0 }], { duration: 620, delay: 60 * (n >> 1), easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' }); });
+  at(e) {
+    const t = e.target.closest('.tag'); if (t) return +t.dataset.k;
+    const r = this.board.getBoundingClientRect(), b = this.box, x = (e.clientX - r.left - b.x) / b.w, y = (e.clientY - r.top - b.y) / b.h;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return -1;
+    let best = -1, size = 9, near = .05 * b.h, nk = -1;
+    this.item.pts.forEach((q, k) => q[5].forEach(([x0, y0, x1, y1]) => {
+      const dx = Math.max(x0 - x, 0, x - x1) * b.w, dy = Math.max(y0 - y, 0, y - y1) * b.h, d = Math.hypot(dx, dy), s = (x1 - x0) * (y1 - y0);
+      if (!d) { if (s < size) { size = s; best = k; } } else if (d < near) { near = d; nk = k; }
+    }));
+    return best >= 0 ? best : nk;
   }
   focus(k) {
     if (k === this.on) return; this.on = k; this.board.classList.toggle('focus', k >= 0);
-    $$('.tag,.dot', this.board).forEach(n => n.classList.toggle('on', +n.dataset.k === k));
+    $$('.tag', this.board).forEach(n => n.classList.toggle('on', +n.dataset.k === k));
     this.lines.forEach((g, n) => g.classList.toggle('on', n === k));
-    const lp = this.loupe; if (narrow.matches || k < 0) return lp.classList.remove('show');
-    const z = this.box.w < 260 ? 2.7 : 2.3, a = this.A[k], R = 105, W = this.board.clientWidth, H = this.board.clientHeight;
-    this.crop(lp, k, z, R); lp.style.left = clamp(a.x, R + 4, W - R - 4) + 'px'; lp.style.top = clamp(a.y, R - 26, H - R + 26) + 'px';
-    lp.classList.add('show');
+    if (k < 0 || calm) return;
+    $$('path', this.lines[k]).forEach(q => { const l = q.getTotalLength(); q.animate([{ strokeDasharray: l, strokeDashoffset: l }, { strokeDasharray: l, strokeDashoffset: 0 }], { duration: 280, easing: 'cubic-bezier(.22,.8,.3,1)' }); });
+    $('circle', this.lines[k]).animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 320 });
   }
   crop(el, k, z, R) {
-    const q = this.item.pts[k], w = this.box.w * z, h = this.box.h * z;
+    const [x0, y0, x1, y1] = this.item.pts[k][5][0], cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = this.box.w * z, h = this.box.h * z;
     el.style.backgroundImage = `url(img/${this.src}.webp)`; el.style.backgroundSize = `${w}px ${h}px`;
-    const b = el.classList.contains('crop') ? 2 : 3;
-    el.style.backgroundPosition = `${R - b - q[1] * w}px ${R - b - q[2] * h}px`;
+    el.style.backgroundPosition = `${R - 2 - cx * w}px ${R - 2 - cy * h}px`;
   }
   crops() { $$('.crop', this.tags).forEach((c, k) => this.crop(c, k, this.box.w < 150 ? 2.6 : 1.7, 46)); }
-  center(k) { const t = $$('.tag', this.tags)[k]; t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); }
+  center(k) {
+    const t = $$('.tag', this.tags)[k], r = t.getBoundingClientRect(); this.hold = performance.now() + 700;
+    this.tags.scrollBy({ left: r.left + r.width / 2 - innerWidth / 2, behavior: calm ? 'auto' : 'smooth' });
+  }
   follow() {
-    const m = innerWidth / 2, tags = $$('.tag', this.tags); let best = 0, bd = 1e9;
-    const br = this.board.getBoundingClientRect();
-    tags.forEach((t, k) => { const r = t.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - m); if (d < bd) { bd = d; best = k; } });
-    const r = tags[best].getBoundingClientRect(), a = this.A[best], sx = r.left + r.width / 2 - br.left, sy = r.top - br.top;
-    const d = `M${sx} ${sy}V${sy - 26}L${a.x} ${a.y}`;
-    $$('path', this.lines[best]).forEach(q => q.setAttribute('d', d));
-    if (best !== this.on || !this.lines[best].classList.contains('on')) { this.on = -2; this.focus(best); }
+    let best = 0, bd = 1e9;
+    $$('.tag', this.tags).forEach((t, k) => { const r = t.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - innerWidth / 2); if (d < bd) { bd = d; best = k; } });
+    this.focus(best);
   }
 }
 const stages = $$('.stage').map(el => new Stage(el));
-const relayout = () => stages.forEach(s => { s.on = -1; s.loupe.classList.remove('show'); s.board.classList.remove('focus'); $$('.on', s.board).forEach(n => n.classList.remove('on')); s.layout(); s.crops(); });
+const hints = () => $$('.hint').forEach(h => h.textContent = matchMedia('(hover: hover)').matches && !narrow.matches ? 'مرّر المؤشر على وصف أو على جزء من العبوة ليظهر الخط' : 'اضغط على جزء من العبوة أو اسحب الأوصاف ليظهر الخط'); hints(); narrow.addEventListener('change', hints);
+const relayout = () => stages.forEach(s => { s.hold = performance.now() + 400; s.focus(-1); s.layout(); s.crops(); });
 let rz, lastW = innerWidth; addEventListener('resize', () => { if (narrow.matches && innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(relayout, 120); });
 document.fonts.ready.then(relayout);
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const s = stages.find(s => s.board === e.target); s.seen = true; if (!narrow.matches) s.draw(); io.unobserve(e.target); } }), { threshold: .35 });
-stages.forEach(s => io.observe(s.board));
 
 /* عائلات الألوان */
 (() => {
